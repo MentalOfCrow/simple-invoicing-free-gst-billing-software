@@ -325,17 +325,18 @@ export default function MarketplaceOrdersPage() {
                                 {canPost && (
                                   <button
                                     type="button"
-                                    className="button button--primary button--small marketplace-post-button"
+                                    className="button button--primary button--small marketplace-post-button marketplace-post-action"
                                     disabled={postingMutation.isPending}
                                     onClick={() => postingMutation.mutate({ order, manual: true })}
                                   >
-                                    {posting ? 'Posting…' : order.side === 'sell' ? 'Post invoice' : 'Post purchase bill'}
+                                    <span aria-hidden={posting}>{order.side === 'sell' ? 'Post invoice' : 'Post purchase bill'}</span>
+                                    {posting && <span>Posting…</span>}
                                   </button>
                                 )}
                                 {failed && (
                                   <button
                                     type="button"
-                                    className="button button--secondary button--small"
+                                    className="button button--secondary button--small marketplace-post-button"
                                     disabled={postingMutation.isPending}
                                     onClick={() => postingMutation.mutate({ order, manual: manualPosting })}
                                   >

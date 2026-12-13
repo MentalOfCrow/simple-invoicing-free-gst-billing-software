@@ -108,7 +108,9 @@ test('only locally unposted eligible orders can be posted by hand', async ({ pag
   await postInvoice.focus();
   await expect(postInvoice).toBeFocused();
   await expect(page.getByText('Not posted yet: no invoice, stock unchanged')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Retry posting' })).toHaveCount(1);
+  const retry = page.getByRole('button', { name: 'Retry posting' });
+  await expect(retry).toHaveCount(1);
+  expect((await retry.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
   await page.getByRole('tab', { name: 'Buying' }).click();
   await expect(page.getByRole('button', { name: 'Post purchase bill', exact: true })).toHaveCount(1);
@@ -157,8 +159,12 @@ test('a failed request leaves the order available for another attempt', async ({
     beforePosting: () => posting.promise,
   });
   const post = page.getByRole('button', { name: 'Post invoice', exact: true });
+  await expect(post).toBeVisible();
+  const width = (await post.boundingBox())!.width;
   await post.click();
-  await expect(page.getByRole('button', { name: 'Posting…', exact: true })).toBeDisabled();
+  const pending = page.getByRole('button', { name: 'Posting…', exact: true });
+  await expect(pending).toBeDisabled();
+  expect((await pending.boundingBox())!.width).toBe(width);
   posting.resolve();
   await expect(page.getByText('Unable to post this invoice')).toBeVisible();
   await expect(post).toBeEnabled();

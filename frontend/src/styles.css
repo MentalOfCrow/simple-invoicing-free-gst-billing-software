@@ -6905,6 +6905,18 @@ a.invoice-row {
   font-size: 0.88rem;
 }
 
+.marketplace-table .marketplace-post-action {
+  display: inline-grid;
+}
+
+.marketplace-post-action > span {
+  grid-area: 1 / 1;
+}
+
+.marketplace-post-action > span[aria-hidden="true"] {
+  visibility: hidden;
+}
+
 .marketplace-table th {
   text-align: left;
   padding: 10px 12px;
